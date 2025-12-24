@@ -1,0 +1,30 @@
+name = "llm-key-fallback"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# 环境变量配置
+[vars]
+# 主要上游（优先使用，配合 PRIMARY_API_KEY）
+PRIMARY_HOST = "crs.deepmanufactory.com"
+PRIMARY_PORT = ""
+PRIMARY_PATH_PREFIX = ""
+PRIMARY_USE_HTTPS = "false"
+
+# 备用上游（降级使用，配合客户端传入的 Key）
+FALLBACK_HOST = "api-upstream.cthlwy.social"
+FALLBACK_PORT = "3000"
+FALLBACK_PATH_PREFIX = ""
+FALLBACK_USE_HTTPS = "false"
+
+# SSE 心跳配置
+SSE_HEARTBEAT_DELAY_MIN = "2000"
+SSE_HEARTBEAT_DELAY_MAX = "4000"
+
+# Worker Secrets（部署后需要手动设置）
+# 运行命令：wrangler secret put PRIMARY_API_KEY
+# 主要上游的 API Key
+
+# 自定义域名配置
+routes = [
+  { pattern = "api-fallback.cthlwy.social/*", zone_name = "cthlwy.social" }
+]
